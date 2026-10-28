@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
+  <rect width="200" height="200" rx="36" fill="#0C192C"/>
+  <defs>
+    <linearGradient id="snrtGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0066CC"/>
+      <stop offset="100%" stop-color="#003366"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FF6600"/>
+      <stop offset="100%" stop-color="#FF9933"/>
+    </linearGradient>
+  </defs>
+  <!-- Broadcast wave symbol -->
+  <g transform="translate(100, 75)">
+    <circle cx="0" cy="0" r="14" fill="url(#orangeGrad)"/>
+    <path d="M-28,-28 A40,40 0 0,1 28,-28" stroke="#0099FF" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-42,-42 A60,60 0 0,1 42,-42" stroke="#33B5E5" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M-28,28 A40,40 0 0,0 28,28" stroke="#0099FF" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- Typography -->
+  <text x="100" y="148" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="900" fill="#FFFFFF" letter-spacing="3">SNRT</text>
+  <text x="100" y="172" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" fill="#FF9933" letter-spacing="4">MAROC • DISI</text>
+</svg>

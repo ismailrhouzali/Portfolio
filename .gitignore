@@ -1,0 +1,58 @@
+# Logs & Runtime
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Build & Dependencies
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Python Virtual Environments & Caches
+__pycache__/
+*.py[cod]
+*$py.class
+backend/.venv/
+.venv/
+env/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Local SQLite Database & WAL Artifacts
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+data/*.db.bak
+data/portfolio_pre_restore_*.db.bak
+
+# Local Uploaded Media & Documents
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Local Backups & Archive Snapshots
+data/backups/*
+*.zip
+
+# Local Security, Auth Secrets & Environment Keys
+data/.auth_secret
+.env
+.env.local
+.env.*.local
+
+# Editor & OS Metadata
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
