@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Mail, Shield } from 'lucide-react';
+import { ArrowUp, Mail } from 'lucide-react';
 import { usePortfolioData } from '../context/usePortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
@@ -62,15 +62,6 @@ export const Footer: React.FC = () => {
             aria-label="Send email"
           >
             <Mail className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#/admin"
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
-            title="Local Administration Panel"
-          >
-            <Shield className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
-            <span>Admin</span>
           </a>
 
           <button

@@ -6,7 +6,7 @@ set "PYTHONPATH=%~dp0backend;%PYTHONPATH%"
 title Portfolio Local Environment Launcher
 
 echo =====================================================================
-echo           ISMAIL RHOUZALI - LOCAL PORTFOLIO AND ADMIN LAUNCHER
+echo           ISMAIL RHOUZALI - LOCAL PORTFOLIO LAUNCHER
 echo =====================================================================
 echo.
 
@@ -68,15 +68,10 @@ if %errorlevel% neq 0 (
 
 echo.
 echo =====================================================================
-echo  Starting Local Services:
-echo   - Backend:  http://127.0.0.1:8000 (FastAPI + SQLite + Local Storage)
-echo   - Frontend: http://localhost:5173 (React + TypeScript + Tailwind)
-echo   - Admin:    http://localhost:5173/#/admin
+echo  Starting Local Development Services:
+echo   - Frontend: http://localhost:5173 (React 19 + TypeScript + Vite)
+echo   - Backend:  http://127.0.0.1:8000 (FastAPI + SQLite API)
 echo =====================================================================
-echo.
-echo Default Admin Credentials:
-echo   Username: admin
-echo   Password: adminLocalSecure2026!
 echo.
 echo [!] To STOP services at any time:
 echo     Close the spawned terminal windows or run stop-local.bat

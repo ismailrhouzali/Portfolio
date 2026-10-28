@@ -1,17 +1,16 @@
 import logging
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 from app.database import init_db
 from app.seed import seed_database_if_needed
-from app.routers import auth, public, admin_content, media, backup
+from app.routers import public
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("portfolio-backend")
 
 app = FastAPI(
-    title="Ismail Rhouzali Portfolio Local Admin & API",
-    description="Local backend managing portfolio content, media assets, and authentication in SQLite.",
+    title="Ismail Rhouzali Portfolio API",
+    description="High-performance backend API serving portfolio case studies, evidence assets, and public telemetry.",
     version="1.0.0"
 )
 
@@ -48,15 +47,21 @@ def on_startup():
     """Initializes SQLite database and seeds default data on first run."""
     init_db()
     seed_database_if_needed()
-    logger.info("Portfolio SQLite database initialized and ready on localhost.")
+    logger.info("Portfolio SQLite database initialized and ready.")
 
 
-# Register all routers
+# Register public router
 app.include_router(public.router)
-app.include_router(auth.router)
-app.include_router(admin_content.router)
-app.include_router(media.router)
-app.include_router(backup.router)
+
+# Optional local management extensions (if available in local development)
+try:
+    from app.routers import admin_content, auth, media, backup
+    app.include_router(auth.router)
+    app.include_router(admin_content.router)
+    app.include_router(media.router)
+    app.include_router(backup.router)
+except ImportError:
+    pass
 
 
 @app.get("/api/health")

@@ -45,6 +45,15 @@ data/.auth_secret
 .env.local
 .env.*.local
 
+# Private Local Admin & Internal Tools
+docs/admin-guide.md
+src/admin/
+backend/app/routers/admin_content.py
+backend/app/routers/auth.py
+backend/app/routers/backup.py
+backend/app/routers/media.py
+backend/tests/test_admin_api.py
+
 # Editor & OS Metadata
 .vscode/*
 !.vscode/extensions.json

@@ -13,8 +13,7 @@ import {
   ExternalLink, 
   X,
   FileCode,
-  Sparkles,
-  Shield
+  Sparkles
 } from 'lucide-react';
 import { projects, personalProfile } from '../data/portfolioData';
 import { useTheme } from '../context/useTheme';
@@ -188,20 +187,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 </div>
                 <span className="text-xs font-mono text-slate-400">
                   @{personalProfile.githubUsername}
-                </span>
-              </a>
-
-              <a
-                href="#/admin"
-                onClick={onClose}
-                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-blue-600/20 hover:text-blue-300 transition-colors"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Shield className="w-4 h-4 text-emerald-400" />
-                  <span>Admin Control Panel</span>
-                </div>
-                <span className="text-xs font-mono text-slate-400">
-                  /admin
                 </span>
               </a>
             </div>

@@ -72,7 +72,7 @@ export const LifeAlbumSection: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8 sm:mb-12">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-12">
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-blue-500/20 bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono font-medium mb-3">
               <Camera className="w-3.5 h-3.5" />
@@ -81,34 +81,19 @@ export const LifeAlbumSection: React.FC = () => {
             <h2 className="text-2xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
               {t.life.title}
             </h2>
-          </div>
-          <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-mono max-w-sm">
-            {t.life.subtitle}
-          </p>
-        </div>
-
-        {/* Featured "Introducing Instants" Fan-Out Deck */}
-        <div className="mb-8 sm:mb-10 flex flex-col md:flex-row items-center justify-between gap-6 p-6 sm:p-8 rounded-3xl bg-slate-100/90 dark:bg-white/[0.02] border border-slate-200 dark:border-white/10">
-          <div className="space-y-2 text-center md:text-left flex-1">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/10 text-blue-600 dark:text-blue-400 text-xs font-mono font-semibold">
-              <Camera className="w-3.5 h-3.5" />
-              <span>Instants &amp; Album Photo</span>
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Introducing Instants
-            </h3>
-            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed max-w-lg">
-              Moments capturés sur le vif : architecture emblématique du Grand Théâtre de Rabat, station d'ingénierie et séances d'équipe.
+            <p className="text-slate-600 dark:text-slate-400 text-xs sm:text-sm font-mono max-w-sm mt-2">
+              {t.life.subtitle}
             </p>
           </div>
 
-          <InstantsStack
-            photos={LIFE_PHOTOS.map(p => ({ url: p.imageUrl, title: p.title, caption: p.caption }))}
-            title="Introducing Instants"
-            subtitle={`${LIFE_PHOTOS.length} photos • Cliquer pour ouvrir`}
-            onClick={() => setSelectedPhoto(LIFE_PHOTOS[0])}
-            className="w-full md:w-auto bg-transparent border-0 shadow-none p-0"
-          />
+          <div className="shrink-0 self-start sm:self-center">
+            <InstantsStack
+              photos={LIFE_PHOTOS.map(p => ({ url: p.imageUrl, title: p.title, caption: p.caption }))}
+              title="Introducing Instants"
+              subtitle={`${LIFE_PHOTOS.length} photos • Cliquer pour ouvrir`}
+              onClick={() => setSelectedPhoto(LIFE_PHOTOS[0])}
+            />
+          </div>
         </div>
 
         {/* Asymmetric Instagram / Bento Photo Album Grid */}

@@ -3,10 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/Toast';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
 import { usePortfolioData } from './context/usePortfolioData';
-import { AdminAuthProvider, useAdminAuth } from './admin/context/AdminAuthContext';
 import { LanguageProvider } from './context/LanguageContext';
-import { AdminLogin } from './admin/AdminLogin';
-import { AdminLayout } from './admin/AdminLayout';
 import { Navbar } from './components/Navbar';
 import { CommandPalette } from './components/CommandPalette';
 import { HeroSection } from './components/HeroSection';
@@ -22,63 +19,21 @@ import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
 
-function AdminView({ onReturn }: { onReturn: () => void }) {
-  const { isAuthenticated, isLoading } = useAdminAuth();
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center text-slate-400 gap-3">
-        <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
-        <span className="text-xs font-mono">Verifying local session...</span>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <AdminLogin onReturnToSite={onReturn} />;
-  }
-
-  return <AdminLayout onReturnToSite={onReturn} />;
-}
-
 export function AppContent() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState(() => window.location.hash || '');
-  const [currentPath, setCurrentPath] = useState(() => window.location.pathname || '/');
   const { sections } = usePortfolioData();
 
   useEffect(() => {
     const handleHashChange = () => {
       setCurrentHash(window.location.hash || '');
-      setCurrentPath(window.location.pathname || '/');
-    };
-    const handlePopState = () => {
-      setCurrentPath(window.location.pathname || '/');
-      setCurrentHash(window.location.hash || '');
     };
 
     window.addEventListener('hashchange', handleHashChange);
-    window.addEventListener('popstate', handlePopState);
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('popstate', handlePopState);
     };
   }, []);
-
-  const handleReturnToSite = () => {
-    if (window.location.pathname.startsWith('/admin')) {
-      window.history.pushState(null, '', '/');
-      setCurrentPath('/');
-    }
-    window.location.hash = '#/';
-    setCurrentHash('#/');
-  };
-
-  // 1. Check for Admin Panel route: /admin or #/admin
-  const isAdminRoute = currentPath.startsWith('/admin') || currentHash.startsWith('#/admin');
-  if (isAdminRoute) {
-    return <AdminView onReturn={handleReturnToSite} />;
-  }
 
   // 2. Check if hash points to a specific project case study: #/project/:slug
   const isProjectDetail = currentHash.startsWith('#/project/');
@@ -168,15 +123,13 @@ export function AppContent() {
 export default function App() {
   return (
     <PortfolioDataProvider>
-      <AdminAuthProvider>
-        <LanguageProvider>
-          <ThemeProvider>
-            <ToastProvider>
-              <AppContent />
-            </ToastProvider>
-          </ThemeProvider>
-        </LanguageProvider>
-      </AdminAuthProvider>
+      <LanguageProvider>
+        <ThemeProvider>
+          <ToastProvider>
+            <AppContent />
+          </ToastProvider>
+        </ThemeProvider>
+      </LanguageProvider>
     </PortfolioDataProvider>
   );
 }

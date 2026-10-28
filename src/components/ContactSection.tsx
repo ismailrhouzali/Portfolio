@@ -15,7 +15,7 @@ import { usePortfolioData } from '../context/usePortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { useToast } from './useToast';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
-import { adminApi } from '../admin/api';
+import { submitContactMessage } from '../services/contactService';
 
 export const ContactSection: React.FC = () => {
   const { profile } = usePortfolioData();
@@ -44,7 +44,7 @@ export const ContactSection: React.FC = () => {
 
     setIsSubmitting(true);
     try {
-      await adminApi.submitContact({
+      await submitContactMessage({
         name: senderName.trim() || 'Visitor',
         email: senderEmail.trim(),
         subject: subject.trim() || (language === 'fr' ? 'Prise de contact portfolio' : 'Portfolio Inquiry'),

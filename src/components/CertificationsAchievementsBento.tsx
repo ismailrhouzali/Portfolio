@@ -160,22 +160,23 @@ export const CertificationsAchievementsBento: React.FC = () => {
                     </span>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                    {item.description}
-                  </p>
+                  <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+                    <p className="flex-1 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                      {item.description}
+                    </p>
 
-                  {/* Interactive Enactus Instants Photo Stack Deck */}
-                  {item.images && item.images.length > 0 && (
-                    <div className="pt-2">
-                      <InstantsStack
-                        photos={item.images}
-                        title={language === 'fr' ? 'Instants ENACTUS' : 'Introducing Instants'}
-                        subtitle={language === 'fr' ? `${item.images.length} photos • Cliquer pour ouvrir` : `${item.images.length} photos • Click to explore`}
-                        onClick={() => handleOpenEnactusPhotos(item)}
-                        className="w-full bg-slate-50 dark:bg-white/[0.02]"
-                      />
-                    </div>
-                  )}
+                    {/* Interactive Enactus Instants Photo Stack Deck */}
+                    {item.images && item.images.length > 0 && (
+                      <div className="shrink-0 self-center sm:self-start">
+                        <InstantsStack
+                          photos={item.images}
+                          title="Instants ENACTUS"
+                          subtitle={language === 'fr' ? `${item.images.length} photos • Cliquer pour ouvrir` : `${item.images.length} photos • Click to explore`}
+                          onClick={() => handleOpenEnactusPhotos(item)}
+                        />
+                      </div>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
