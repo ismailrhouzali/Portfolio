@@ -88,11 +88,21 @@ class ProjectCreateRequest(BaseModel):
     live_url: Optional[str] = ""
     documentation_url: Optional[str] = ""
     video_url: Optional[str] = ""
+    case_study: Optional[Dict[str, Any]] = {}
+    interview_prep: Optional[Dict[str, Any]] = {}
+    revision_notes: Optional[str] = ""
     sort_order: Optional[int] = 0
     is_published: Optional[bool] = True
 
 class ProjectUpdateRequest(ProjectCreateRequest):
     pass
+
+class RevisionProgressUpdate(BaseModel):
+    project_slug: str
+    question_id: str
+    reviewed: bool
+    self_assessment: str = "not_understood"
+    notes: Optional[str] = ""
 
 # Skills Models
 class SkillItemModel(BaseModel):

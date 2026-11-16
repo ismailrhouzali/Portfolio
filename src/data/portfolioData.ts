@@ -8,13 +8,14 @@ import type {
   AchievementItem,
   SocialLink 
 } from '../types/portfolio';
+import { projectHubRegistry } from './caseStudyData';
 
 export const personalProfile: PersonalProfile = {
-  name: 'Ismail Rhouzali',
+  name: 'RHOUZALI ISMAIL',
   shortName: 'Ismail',
-  headline: 'AI & Data Engineer',
-  secondaryHeadline: 'Specializing in Multi-Agent LLM Systems, Distributed Big Data & Scalable MLOps',
-  location: 'Rabat, Morocco',
+  headline: 'Ingénieur Data & IA — Systèmes Multi-Agents',
+  secondaryHeadline: 'Data & AI Engineer — Multi-Agent Systems, RAG & LLM',
+  location: 'Rabat, Maroc',
   email: 'i.rhouzali@gmail.com',
   phone: '(+212) 694-579386',
   githubUsername: 'ismailrhouzali',
@@ -22,47 +23,47 @@ export const personalProfile: PersonalProfile = {
   linkedinUrl: 'https://linkedin.com/in/ismail-rhouzali',
   availability: {
     status: 'available',
-    badgeText: 'Available for AI & Data Roles',
-    description: 'Actively exploring full-time and high-impact engineering opportunities in Rabat, Casablanca, or Remote.',
+    badgeText: 'Disponible — Opportunités Data & IA',
+    description: 'À l’écoute d’opportunités en Data & IA (Systèmes Multi-Agents, RAG, Pipelines Distribués).',
   },
   shortBio:
-    'Data & AI Engineer graduate with a Master’s degree in Data Science and Engineering (Mention Très Bien). Specialized in building end-to-end multi-agent LLM systems, real-time distributed streaming architectures, and production-grade intelligent applications.',
+    "Jeune diplômé du Master Science et Ingénierie des Données (Mention Très Bien), spécialisé en systèmes multi-agents LLM, RAG et Data/IA de bout en bout. Rigoureux, autonome et doté d'un bon relationnel, je recherche une opportunité en Data & IA.",
   fullBio: [
-    'I bridge the gap between applied artificial intelligence research and robust, production-grade software engineering. My background combines deep theoretical foundations in Data Science and Mathematics with hands-on systems architecture across distributed pipelines and autonomous LLM agents.',
-    'Recently at the Société Nationale de Radiodiffusion et de Télévision (SNRT), I engineered an enterprise-scale, 100% locally hosted multi-agent editorial pipeline (SMAGCJM) featuring 9 collaborative autonomous agents, an automated NLI anti-hallucination loop, and hybrid multimodal generation (text, audio, image).',
-    'Whether designing low-latency Kafka and Spark Streaming ingestion pipelines for real-time medical signals or training spatio-temporal graph neural networks on city road networks, I focus on measurable latency reduction, high reliability, and clean engineering.'
+    "Jeune diplômé du Master Science et Ingénierie des Données (Mention Très Bien) à la Faculté des Sciences de Rabat, je combine une solide assise mathématique et algorithmique avec une pratique approfondie de l'ingénierie logicielle et de l'intelligence artificielle appliquée.",
+    "Lors de mon Projet de Fin d'Études (PFE) à la Société Nationale de Radiodiffusion et de Télévision (SNRT - DISI), j'ai conçu et déployé le système SMAGCJM : une architecture multi-agent 100% locale intégrant 9 agents autonomes orchestrés sous LangGraph, une boucle NLI anti-hallucination et une génération multimodale vérifiée (FR/AR/EN/ES, audio et image).",
+    "Mes réalisations couvrent également les pipelines Big Data temps réel (Kafka, Spark Streaming pour signaux ECG), le NLP arabe à grande échelle (AraBERT), la modélisation de graphes de transport sous Neo4j et le déploiement cloud/DevOps (Docker, Kubernetes, GitLab CI/CD)."
   ],
-  philosophy: 'Disciplined systems architecture, verifiable accuracy, and production reliability over hype.',
+  philosophy: 'Architecture rigoureuse, vérifiabilité factuelle et robustesse opérationnelle de bout en bout.',
   stats: [
     {
       value: '9/9',
-      label: 'Operational Agents',
-      detail: 'Local multi-agent LangGraph system',
+      label: 'Agents Opérationnels',
+      detail: 'Système SMAGCJM 100% local sous LangGraph',
     },
     {
       value: '98.5%',
-      label: 'DL Model Accuracy',
-      detail: 'Real-time Arrhythmia detection',
+      label: 'Précision Deep Learning',
+      detail: 'Détection d’arythmie sur signaux ECG',
     },
     {
       value: '< 500ms',
-      label: 'Pipeline Latency',
-      detail: 'Kafka + Spark distributed streaming',
+      label: 'Latence Pipeline',
+      detail: 'Streaming distribué Kafka + Spark',
     },
     {
       value: '500k+',
-      label: 'NLP Corpus Processed',
-      detail: 'Arabic AraBERT + XGBoost pipeline',
+      label: 'Articles Traités',
+      detail: 'Pipeline NLP AraBERT + XGBoost',
     },
   ],
   languages: [
-    { language: 'Arabic', proficiency: 'Native / Bilingual' },
-    { language: 'French', proficiency: 'Professional Working (B2)' },
-    { language: 'English', proficiency: 'Professional Working (B1/B2)' },
+    { language: 'Arabe', proficiency: 'Maternelle' },
+    { language: 'Français', proficiency: 'Intermédiaire (B2)' },
+    { language: 'Anglais', proficiency: 'Intermédiaire (B1)' },
   ],
 };
 
-export const projects: Project[] = [
+const baseProjects: Project[] = [
   {
     id: 'smagcjm-multi-agent',
     slug: 'smagcjm-multi-agent',
@@ -72,8 +73,8 @@ export const projects: Project[] = [
     projectType: 'pfe-internship',
     status: 'Production',
     featured: true,
-    startDate: 'Feb 2024',
-    completionDate: 'Jun 2024',
+    startDate: 'Avril 2026',
+    completionDate: 'Octobre 2026',
     organization: 'Société Nationale de Radiodiffusion et de Télévision (SNRT) — DISI',
     span: 'col-span-12 lg:col-span-8',
     summary:
@@ -890,7 +891,7 @@ export const projects: Project[] = [
       'Streamlit'
     ],
     coverPlaceholderColor: 'from-cyan-950/40 via-blue-950/30 to-slate-900',
-    githubUrl: 'https://github.com/ismailrhouzali/smart-city-stgcn'
+    githubUrl: 'https://github.com/ismailrhouzali/TG_Smart-City'
   },
   {
     id: 'salary-prediction-platform',
@@ -1090,7 +1091,7 @@ export const projects: Project[] = [
       'Python'
     ],
     coverPlaceholderColor: 'from-amber-950/30 via-slate-900 to-slate-900',
-    githubUrl: 'https://github.com/ismailrhouzali/salary-prediction-ml'
+    githubUrl: 'https://github.com/ismailrhouzali/ml-salary-predictor'
   },
   {
     id: 'mern-devops-cicd',
@@ -1291,7 +1292,7 @@ export const projects: Project[] = [
       'Jest'
     ],
     coverPlaceholderColor: 'from-sky-950/30 via-slate-900 to-slate-900',
-    githubUrl: 'https://github.com/ismailrhouzali/mern-devops-cicd'
+    githubUrl: 'https://gitlab.com/i.rhouzali/projet_devops'
   },
   {
     id: 'bi-sales-analytics',
@@ -1490,64 +1491,91 @@ export const projects: Project[] = [
       'ETL Pipelines'
     ],
     coverPlaceholderColor: 'from-yellow-950/30 via-slate-900 to-slate-900',
-    githubUrl: 'https://github.com/ismailrhouzali/sales-bi-analytics'
+    githubUrl: 'https://github.com/ismailrhouzali/End-to-End-Sales-Customer-Analytics-Dashboard'
   }
 ];
 
+export const projects: Project[] = baseProjects.map(p => {
+  const hub = projectHubRegistry[p.slug];
+  return {
+    ...p,
+    caseStudy: hub?.caseStudy || p.caseStudy,
+    interviewPrep: hub?.interviewPrep || p.interviewPrep
+  };
+});
+
 export const skillGroups: SkillGroup[] = [
   {
-    id: 'ai-llm-agents',
-    title: 'AI, LLMs & Multi-Agent Systems',
-    description: 'Autonomous orchestration, agentic reasoning, local inference, and retrieval-augmented generation.',
+    id: 'multi-agents-llm',
+    title: 'Systèmes Multi-Agents & LLMs',
+    description: 'Orchestration autonome, raisonnement agentique, RAG vérifié et modèles locaux.',
     skills: [
-      { name: 'LangGraph & LangChain', level: 'Advanced', category: 'Orchestration', featured: true },
-      { name: 'Multi-Agent Systems', level: 'Advanced', category: 'Architecture', featured: true },
-      { name: 'RAG & Vector Retrieval', level: 'Advanced', category: 'Retrieval', featured: true },
-      { name: 'ChromaDB & FAISS', level: 'Proficient', category: 'Vector Databases', featured: true },
-      { name: 'Ollama & Local LLMs', level: 'Advanced', category: 'Inference', featured: true },
-      { name: 'Natural Language Inference (NLI)', level: 'Advanced', category: 'NLP', featured: true },
-      { name: 'PyTorch & Hugging Face', level: 'Proficient', category: 'Deep Learning', featured: true },
-      { name: 'AraBERT & Transformers', level: 'Proficient', category: 'NLP', featured: true },
+      { name: 'LangGraph', level: 'Advanced', category: 'Orchestration', featured: true },
+      { name: 'LangChain', level: 'Advanced', category: 'Framework', featured: true },
+      { name: 'RAG & Retrieval', level: 'Advanced', category: 'Information Retrieval', featured: true },
+      { name: 'NLI (Fact Verification)', level: 'Advanced', category: 'NLP', featured: true },
+      { name: 'Ollama (LLM Locaux)', level: 'Advanced', category: 'Local Runtimes', featured: true },
+      { name: 'ChromaDB', level: 'Proficient', category: 'Vector Database', featured: true },
+      { name: 'SearXNG', level: 'Proficient', category: 'Local Metasearch', featured: true },
     ],
   },
   {
-    id: 'bigdata-distributed',
-    title: 'Data Engineering & Big Data',
-    description: 'Distributed streaming, stream ingestion, dimensional modeling, and graph analytics.',
+    id: 'data-science-ia',
+    title: 'Data Science & IA',
+    description: 'Modélisation statistique, apprentissage supervisé/non-supervisé et Deep Learning.',
     skills: [
+      { name: 'Python', level: 'Expert', category: 'Langage', featured: true },
+      { name: 'PyTorch', level: 'Proficient', category: 'Deep Learning', featured: true },
+      { name: 'Scikit-Learn', level: 'Expert', category: 'Machine Learning', featured: true },
+      { name: 'Pandas', level: 'Expert', category: 'Data Analysis', featured: true },
+      { name: 'Transformers', level: 'Proficient', category: 'NLP', featured: true },
+      { name: 'XGBoost', level: 'Advanced', category: 'Tabular ML', featured: true },
+    ],
+  },
+  {
+    id: 'big-data-bdd',
+    title: 'Big Data & Bases de Données',
+    description: 'Traitement distribué, streaming temps réel, modélisation relationnelle et graphes.',
+    skills: [
+      { name: 'Apache Spark', level: 'Proficient', category: 'Distributed Processing', featured: true },
       { name: 'Apache Kafka', level: 'Proficient', category: 'Streaming', featured: true },
-      { name: 'Apache Spark / PySpark', level: 'Proficient', category: 'Distributed Compute', featured: true },
-      { name: 'Neo4j & Cypher', level: 'Proficient', category: 'Graph Databases', featured: true },
-      { name: 'SQL & Star Schema', level: 'Advanced', category: 'Warehousing', featured: true },
-      { name: 'Pandas & NumPy', level: 'Expert', category: 'Data Processing', featured: true },
-      { name: 'Web Scraping & ETL', level: 'Advanced', category: 'Ingestion', featured: true },
-      { name: 'Power BI & DAX', level: 'Proficient', category: 'Analytics', featured: false },
+      { name: 'SQL', level: 'Advanced', category: 'Relationnel', featured: true },
+      { name: 'Neo4j', level: 'Proficient', category: 'Graph Database', featured: true },
+      { name: 'Hadoop', level: 'Intermediate', category: 'Distributed Storage', featured: true },
     ],
   },
   {
-    id: 'backend-devops',
-    title: 'Backend, DevOps & Cloud',
-    description: 'Microservices, asynchronous APIs, container orchestration, and automated pipelines.',
+    id: 'dev-web-apis',
+    title: 'Développement Web & APIs',
+    description: 'Architectures microservices, interfaces réactives et applications interactives.',
     skills: [
-      { name: 'FastAPI & Python', level: 'Expert', category: 'Backend', featured: true },
-      { name: 'Docker & Compose', level: 'Advanced', category: 'Containers', featured: true },
+      { name: 'FastAPI', level: 'Expert', category: 'Backend', featured: true },
+      { name: 'React', level: 'Proficient', category: 'Frontend', featured: true },
+      { name: 'TailwindCSS', level: 'Advanced', category: 'Styling', featured: true },
+      { name: 'Streamlit', level: 'Advanced', category: 'Data Apps', featured: true },
+      { name: 'Node.js', level: 'Intermediate', category: 'Full-Stack', featured: false },
+    ],
+  },
+  {
+    id: 'devops-outils',
+    title: 'DevOps & Environnements',
+    description: 'Pipelines CI/CD, conteneurisation, orchestration et environnements de recherche.',
+    skills: [
+      { name: 'Git', level: 'Advanced', category: 'Version Control', featured: true },
+      { name: 'Docker', level: 'Advanced', category: 'Containers', featured: true },
+      { name: 'GitLab CI', level: 'Advanced', category: 'Automation', featured: true },
       { name: 'Kubernetes', level: 'Intermediate', category: 'Orchestration', featured: false },
-      { name: 'GitLab CI/CD', level: 'Advanced', category: 'DevOps', featured: true },
-      { name: 'TypeScript & React', level: 'Proficient', category: 'Frontend', featured: true },
-      { name: 'Git & Linux / Bash', level: 'Advanced', category: 'Tooling', featured: true },
-      { name: 'REST APIs & WebSockets', level: 'Advanced', category: 'Protocols', featured: true },
+      { name: 'Jupyter', level: 'Expert', category: 'Workspaces', featured: true },
     ],
   },
   {
-    id: 'ml-algorithms',
-    title: 'Machine Learning & Analytics',
-    description: 'Supervised, unsupervised, graph neural networks, and model interpretability.',
+    id: 'visualisation-bi',
+    title: 'Visualisation & Business Intelligence',
+    description: 'Tableaux de bord analytiques, modélisation dimensionnelle et reporting décisionnel.',
     skills: [
-      { name: 'XGBoost & LightGBM', level: 'Advanced', category: 'Tabular ML', featured: true },
-      { name: 'Scikit-Learn', level: 'Expert', category: 'Classic ML', featured: true },
-      { name: 'ST-GCN (Graph Neural Nets)', level: 'Proficient', category: 'GNN', featured: true },
-      { name: 'SHAP & Model Explainability', level: 'Proficient', category: 'XAI', featured: false },
-      { name: 'Statistical Modeling', level: 'Advanced', category: 'Mathematics', featured: false },
+      { name: 'Power BI', level: 'Proficient', category: 'BI & DAX', featured: true },
+      { name: 'Matplotlib', level: 'Expert', category: 'Data Viz', featured: true },
+      { name: 'Seaborn', level: 'Advanced', category: 'Statistical Viz', featured: true },
     ],
   },
 ];
@@ -1555,31 +1583,31 @@ export const skillGroups: SkillGroup[] = [
 export const experiences: ExperienceItem[] = [
   {
     id: 'snrt-disi-pfe',
-    role: 'Data & AI Engineer Intern (PFE)',
-    company: 'Société Nationale de Radiodiffusion et de Télévision (SNRT)',
-    organizationType: 'Public National Media & Broadcasting — DISI Department',
-    location: 'Rabat, Morocco',
-    period: 'April 2026 – October 2026',
+    role: 'Projet de Fin d’Études (PFE) — Ingénieur Data / IA stagiaire',
+    company: 'Société Nationale de Radiodiffusion et de Télévision (SNRT) — DISI',
+    organizationType: 'Direction des Systèmes d’Information (DISI) — Pôle Télévision & Médias',
+    location: 'Rabat, Maroc',
+    period: 'Avril 2026 – Octobre 2026',
     isCurrent: false,
     summary:
-      'Engineered an enterprise-grade, 100% locally hosted multi-agent system (SMAGCJM) automating the journalistic lifecycle from multimodal collection to verified article dissemination.',
+      'Conception et développement du système SMAGCJM (Système Multi-Agent de Génération Automatique de Contenus Journalistiques Multimodaux) : plateforme 100% locale générant des articles vérifiés en 4 langues (FR/AR/EN/ES) avec audio et image.',
     keyContributions: [
-      'Designed and deployed an autonomous LangGraph orchestration pipeline with 9 specialized agents (Information Collection, BM25 Reranker, Fact-First Drafter, NLI Verifier, Multilingual Translators, Audio Synthesizer, and Visual Prompt Generator).',
-      'Engineered an automated anti-hallucination feedback loop using Natural Language Inference (NLI) scoring, iteratively validating claims against source documents up to 3 cycles (achieving 0.93 F1 verifier score).',
-      'Implemented full local containerization using Docker, ChromaDB vector indexing, and Ollama local LLM inference to satisfy enterprise data privacy constraints without compromising processing throughput.',
-      'Constructed a React/TypeScript Human-in-the-Loop (HITL) interface enabling journalists to audit real-time agent reasoning, review citations, and trigger final multimodal publication.',
+      'SMAGCJM : système multi-agent 100% local pour générer des articles journalistiques vérifiés en FR/AR/EN/ES avec synthèse audio et illustration contextuelle.',
+      'Architecture 4 couches : interface React (HITL), backend FastAPI + LangGraph, 9 agents spécialisés et cluster containerisé ChromaDB / SearXNG / Ollama / Docker.',
+      'Boucle NLI anti-hallucination (max 3 itérations), collecte multi-sources, reranking BM25, rédaction Fact-First, traduction multilingue et génération multimodale.',
+      'Résultats vérifiés : 9/9 agents opérationnels, pipeline end-to-end 100%, TSR 100%, F1 Vérificateur 0,93, latence moyenne 18,47 min/article.'
     ],
     technologies: [
+      'Python',
       'LangGraph',
       'FastAPI',
-      'React',
-      'TypeScript',
+      'React/TypeScript',
       'ChromaDB',
       'Ollama',
       'Docker',
-      'Python',
-      'NLI Verification',
       'RAG',
+      'NLI',
+      'LLM locaux'
     ],
   },
 ];

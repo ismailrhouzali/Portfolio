@@ -51,6 +51,9 @@ def get_public_portfolio():
             p_dict["evidence"] = json.loads(p_dict.pop("evidence_json", "{}"))
             p_dict["metrics"] = json.loads(p_dict.pop("metrics_json", "[]"))
             p_dict["architectureHighlights"] = json.loads(p_dict.pop("architecture_highlights_json", "[]"))
+            p_dict["caseStudy"] = json.loads(p_dict.pop("case_study_json", "{}") or "{}")
+            p_dict["interviewPrep"] = json.loads(p_dict.pop("interview_prep_json", "{}") or "{}")
+            p_dict["revisionNotes"] = p_dict.pop("revision_notes", "") or ""
             # Rename snake_case to camelCase for frontend compatibility
             p_dict["projectType"] = p_dict.pop("project_type")
             p_dict["startDate"] = p_dict.pop("start_date")
@@ -203,3 +206,62 @@ def submit_contact_inquiry(payload: ContactInquiryCreate):
         "message": "Thank you! Your message has been received by Ismail Rhouzali.",
         "inquiry_id": inquiry_id
     }
+
+
+# Revision Progress & Self-Assessment Endpoints (Candidate Local Sync)
+@router.get("/projects/{slug}/revision-progress")
+def get_project_revision_progress(slug: str):
+    with get_db() as conn:
+        cursor = conn.cursor()
+        cursor.execute("""
+        SELECT question_id, reviewed, self_assessment, notes, updated_at 
+        FROM project_revision_progress 
+        WHERE project_slug = ?
+        """, (slug,))
+        rows = cursor.fetchall()
+        progress = {}
+        for r in rows:
+            progress[r["question_id"]] = {
+                "questionId": r["question_id"],
+                "projectSlug": slug,
+                "reviewed": bool(r["reviewed"]),
+                "selfAssessment": r["self_assessment"],
+                "personalNotes": r["notes"] or "",
+                "lastReviewedAt": r["updated_at"]
+            }
+
+        # Also get project revision_notes
+        cursor.execute("SELECT revision_notes FROM projects WHERE slug = ?", (slug,))
+        row = cursor.fetchone()
+        project_notes = row["revision_notes"] if row and row["revision_notes"] else ""
+
+        return {"progress": progress, "revisionNotes": project_notes}
+
+
+@router.post("/projects/{slug}/revision-progress")
+def update_project_revision_progress(slug: str, payload: dict):
+    """Saves revision question status and self-assessment locally."""
+    now = datetime.utcnow().isoformat()
+    question_id = payload.get("question_id") or payload.get("questionId")
+    reviewed = 1 if payload.get("reviewed") else 0
+    self_assessment = payload.get("self_assessment") or payload.get("selfAssessment") or "not_understood"
+    notes = payload.get("notes") or payload.get("personalNotes") or ""
+
+    with get_db() as conn:
+        cursor = conn.cursor()
+        if question_id:
+            cursor.execute("""
+            INSERT INTO project_revision_progress (project_slug, question_id, reviewed, self_assessment, notes, updated_at)
+            VALUES (?, ?, ?, ?, ?, ?)
+            ON CONFLICT(project_slug, question_id) DO UPDATE SET
+                reviewed = excluded.reviewed,
+                self_assessment = excluded.self_assessment,
+                notes = excluded.notes,
+                updated_at = excluded.updated_at
+            """, (slug, question_id, reviewed, self_assessment, notes, now))
+
+        if "revisionNotes" in payload or "revision_notes" in payload:
+            rev_notes = payload.get("revisionNotes") or payload.get("revision_notes") or ""
+            cursor.execute("UPDATE projects SET revision_notes = ? WHERE slug = ?", (rev_notes, slug))
+
+    return {"success": True, "updated_at": now}

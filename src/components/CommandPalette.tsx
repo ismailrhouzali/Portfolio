@@ -13,7 +13,8 @@ import {
   ExternalLink, 
   X,
   FileCode,
-  Sparkles
+  Sparkles,
+  Key
 } from 'lucide-react';
 import { projects, personalProfile } from '../data/portfolioData';
 import { useTheme } from '../context/useTheme';
@@ -79,9 +80,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     { label: 'Hero / Overview', href: '#hero', icon: Terminal, section: 'Overview' },
     { label: 'About Ismail', href: '#about', icon: Sparkles, section: 'About' },
     { label: 'Featured Projects', href: '#projects', icon: FolderGit2, section: 'Projects' },
-    { label: 'Technical Skills & Pillars', href: '#skills', icon: Layers, section: 'Skills' },
-    { label: 'Experience & Education', href: '#experience', icon: Briefcase, section: 'Timeline' },
-    { label: 'Certifications & Honors', href: '#certifications', icon: GraduationCap, section: 'Credentials' },
+    { label: 'Technical Stack & Pillars', href: '#skills', icon: Layers, section: 'Skills' },
+    { label: 'Experience & Background', href: '#experience', icon: Briefcase, section: 'Timeline' },
+    { label: 'Academic Foundation', href: '#education', icon: GraduationCap, section: 'Education' },
+    { label: 'Certifications & Accreditations', href: '#certifications', icon: GraduationCap, section: 'Credentials' },
     { label: 'Contact & Inquiry', href: '#contact', icon: Mail, section: 'Contact' },
   ].filter((item) => item.label.toLowerCase().includes(query.toLowerCase()));
 
@@ -93,9 +95,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
 
   const navigateTo = (href: string) => {
     handleClose();
+    if (href.startsWith('#/')) {
+      window.location.hash = href;
+      return;
+    }
     const element = document.querySelector(href);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.location.hash = href;
     }
   };
 
@@ -105,15 +113,15 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
       onClick={handleClose}
     >
       <div
-        className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-white/10 bg-white/95 dark:bg-slate-900/95 text-slate-800 dark:text-slate-100 shadow-2xl overflow-hidden backdrop-blur-xl animate-in zoom-in-95 duration-150"
+        className="w-full max-w-xl rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 shadow-2xl overflow-hidden backdrop-blur-xl animate-in zoom-in-95 duration-150"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
       >
         {/* Search Input Bar */}
-        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50/70 dark:bg-slate-950/40">
-          <Search className="w-5 h-5 text-blue-500 dark:text-blue-400 shrink-0" />
+        <div className="flex items-center gap-3 px-4 py-3.5 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-slate-950/40">
+          <Search className="w-5 h-5 text-blue-500 shrink-0" />
           <input
             ref={inputRef}
             type="text"
@@ -125,7 +133,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           />
           <button
             onClick={handleClose}
-            className="p-1 rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
+            className="p-1 rounded-md text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-colors"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -136,19 +144,19 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         <div className="max-h-[60vh] overflow-y-auto p-2 space-y-4 font-sans">
           {/* Quick Actions */}
           <div>
-            <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+            <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
               Quick Actions
             </div>
             <div className="mt-1 space-y-1">
               <button
                 onClick={handleCopyEmail}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-blue-600/20 hover:text-blue-300 transition-colors group"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors group cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
-                  <Copy className="w-4 h-4 text-blue-400" />
+                  <Copy className="w-4 h-4 text-blue-500" />
                   <span>Copy Direct Email</span>
                 </div>
-                <span className="text-xs font-mono text-slate-400 group-hover:text-blue-300">
+                <span className="text-xs font-mono text-slate-400 group-hover:text-blue-500">
                   {personalProfile.email}
                 </span>
               </button>
@@ -159,13 +167,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                   showToast(`Theme switched to ${theme === 'dark' ? 'Light' : 'Dark'}`);
                   onClose();
                 }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-blue-600/20 hover:text-blue-300 transition-colors"
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
               >
                 <div className="flex items-center gap-2.5">
                   {theme === 'dark' ? (
-                    <Sun className="w-4 h-4 text-amber-400" />
+                    <Sun className="w-4 h-4 text-amber-500" />
                   ) : (
-                    <Moon className="w-4 h-4 text-indigo-400" />
+                    <Moon className="w-4 h-4 text-indigo-500" />
                   )}
                   <span>Toggle Color Theme</span>
                 </div>
@@ -174,12 +182,43 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 </span>
               </button>
 
+              <button
+                onClick={() => {
+                  navigateTo('#projects');
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5">
+                  <FolderGit2 className="w-4 h-4 text-blue-500" />
+                  <span>Explore Engineering Projects</span>
+                </div>
+                <span className="text-xs font-mono text-slate-400">
+                  #projects
+                </span>
+              </button>
+
+              <button
+                onClick={() => {
+                  onClose();
+                  window.location.hash = '#/admin';
+                }}
+                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
+              >
+                <div className="flex items-center gap-2.5">
+                  <Key className="w-4 h-4 text-indigo-500" />
+                  <span>Open Local Admin Console &amp; Studio</span>
+                </div>
+                <span className="text-xs font-mono text-slate-400">
+                  #/admin
+                </span>
+              </button>
+
               <a
                 href={personalProfile.githubUrl}
                 target="_blank"
                 rel="noreferrer"
                 onClick={onClose}
-                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-blue-600/20 hover:text-blue-300 transition-colors"
+                className="flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors"
               >
                 <div className="flex items-center gap-2.5">
                   <ExternalLink className="w-4 h-4 text-slate-400" />
@@ -195,7 +234,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {/* Navigation */}
           {navigationItems.length > 0 && (
             <div>
-              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
                 Jump to Section
               </div>
               <div className="mt-1 space-y-1">
@@ -205,7 +244,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     <button
                       key={item.href}
                       onClick={() => navigateTo(item.href)}
-                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-white/10 hover:text-white transition-colors"
+                      className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
                     >
                       <div className="flex items-center gap-2.5">
                         <Icon className="w-4 h-4 text-slate-400" />
@@ -224,7 +263,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
           {/* Projects */}
           {filteredProjects.length > 0 && (
             <div>
-              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-400 font-mono">
+              <div className="px-3 py-1 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 font-mono">
                 Projects ({filteredProjects.length})
               </div>
               <div className="mt-1 space-y-1">
@@ -233,22 +272,22 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                     key={project.id}
                     onClick={() => {
                       onClose();
-                      window.location.hash = `#/project/${project.slug}`;
+                      window.location.hash = `#/projects/${project.slug}`;
                     }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-lg text-sm text-slate-200 hover:bg-blue-600/20 hover:text-blue-300 transition-colors text-left group"
+                    className="w-full flex items-center justify-between p-2.5 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors text-left group cursor-pointer"
                   >
                     <div className="flex items-start gap-2.5">
-                      <FileCode className="w-4 h-4 text-blue-400 mt-0.5 shrink-0" />
+                      <FileCode className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
                       <div>
-                        <div className="font-medium text-slate-100 group-hover:text-blue-200">
+                        <div className="font-medium text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-200">
                           {project.title}
                         </div>
-                        <div className="text-xs text-slate-400 line-clamp-1">
+                        <div className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1">
                           {project.tagline}
                         </div>
                       </div>
                     </div>
-                    <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/5 border border-white/10 text-slate-300 shrink-0 ml-2">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-slate-300 shrink-0 ml-2">
                       {project.category}
                     </span>
                   </button>
@@ -265,10 +304,10 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         </div>
 
         {/* Footer shortcuts helper */}
-        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-950/60 border-t border-white/10 text-xs text-slate-400 font-mono">
+        <div className="flex items-center justify-between px-4 py-2.5 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200 dark:border-white/10 text-xs text-slate-500 dark:text-slate-400 font-mono">
           <div className="flex items-center gap-3">
-            <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-slate-300">Esc</kbd> to close</span>
-            <span><kbd className="px-1.5 py-0.5 rounded bg-white/10 border border-white/10 text-slate-300">↵</kbd> to select</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300">Esc</kbd> to close</span>
+            <span><kbd className="px-1.5 py-0.5 rounded bg-slate-200 dark:bg-white/10 border border-slate-300 dark:border-white/10 text-slate-700 dark:text-slate-300">↵</kbd> to select</span>
           </div>
           <span>Ctrl + K</span>
         </div>

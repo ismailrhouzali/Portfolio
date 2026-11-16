@@ -149,9 +149,9 @@ const translations: Record<Language, Translations> = {
       downloadCv: 'Télécharger CV',
       telemetryTitle: 'Télémétrie d’ingénierie',
       activeStatus: 'Actif',
-      shortBio: 'Ingénieur d’État en génie logiciel et systèmes distribués, spécialisé dans la conception d’architectures résilientes, les pipelines de données haute performance et l’intégration de modèles d’IA.',
-      headline: 'Ingénieur Logiciel & Architecte Données',
-      secondaryHeadline: 'Systèmes Distribués, IA & Big Data'
+      shortBio: "Jeune diplômé du Master Science et Ingénierie des Données (Mention Très Bien), spécialisé en systèmes multi-agents LLM, RAG et Data/IA de bout en bout. Rigoureux, autonome et doté d'un bon relationnel, je recherche une opportunité en Data & IA.",
+      headline: 'Ingénieur Data & IA — Systèmes Multi-Agents',
+      secondaryHeadline: 'Systèmes Multi-Agents, RAG & Data/IA de bout en bout'
     },
     about: {
       badge: 'Parcours & Vision',
@@ -277,9 +277,9 @@ const translations: Record<Language, Translations> = {
       downloadCv: 'Download CV',
       telemetryTitle: 'Engineering Telemetry',
       activeStatus: 'Active',
-      shortBio: 'State Engineer in software engineering and distributed systems, specializing in resilient architectures, high-performance data pipelines, and AI integration.',
-      headline: 'Software Engineer & Data Architect',
-      secondaryHeadline: 'Distributed Systems, AI & Big Data'
+      shortBio: 'Data Science & Engineering Master graduate (Highest Honors), specialized in end-to-end multi-agent LLM systems, RAG, and production Data/AI engineering.',
+      headline: 'Data & AI Engineer — Multi-Agent Systems',
+      secondaryHeadline: 'Multi-Agent Systems, RAG & End-to-End Data/AI'
     },
     about: {
       badge: 'Background & Principles',

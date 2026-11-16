@@ -91,10 +91,36 @@ def init_db():
         live_url TEXT,
         documentation_url TEXT,
         video_url TEXT,
+        case_study_json TEXT NOT NULL DEFAULT '{}',
+        interview_prep_json TEXT NOT NULL DEFAULT '{}',
+        revision_notes TEXT NOT NULL DEFAULT '',
         sort_order INTEGER NOT NULL DEFAULT 0,
         is_published INTEGER NOT NULL DEFAULT 1,
         created_at TEXT NOT NULL,
         updated_at TEXT NOT NULL
+    );
+    """)
+
+    # Automatic schema migration for existing SQLite databases
+    cursor.execute("PRAGMA table_info(projects);")
+    existing_cols = [row[1] for row in cursor.fetchall()]
+    if "case_study_json" not in existing_cols:
+        cursor.execute("ALTER TABLE projects ADD COLUMN case_study_json TEXT NOT NULL DEFAULT '{}';")
+    if "interview_prep_json" not in existing_cols:
+        cursor.execute("ALTER TABLE projects ADD COLUMN interview_prep_json TEXT NOT NULL DEFAULT '{}';")
+    if "revision_notes" not in existing_cols:
+        cursor.execute("ALTER TABLE projects ADD COLUMN revision_notes TEXT NOT NULL DEFAULT '';")
+
+    # 3b. Project Revision Progress (local candidate self-assessment & tracking)
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS project_revision_progress (
+        project_slug TEXT NOT NULL,
+        question_id TEXT NOT NULL,
+        reviewed INTEGER NOT NULL DEFAULT 0,
+        self_assessment TEXT NOT NULL DEFAULT 'not_understood',
+        notes TEXT,
+        updated_at TEXT NOT NULL,
+        PRIMARY KEY (project_slug, question_id)
     );
     """)
 

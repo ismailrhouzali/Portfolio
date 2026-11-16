@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Mail } from 'lucide-react';
+import { ArrowUp, Mail, Key } from 'lucide-react';
 import { usePortfolioData } from '../context/usePortfolioData';
 import { useLanguage } from '../context/LanguageContext';
 import { GithubIcon, LinkedinIcon } from './SocialIcons';
@@ -62,6 +62,15 @@ export const Footer: React.FC = () => {
             aria-label="Send email"
           >
             <Mail className="w-4 h-4" />
+          </a>
+
+          <a
+            href="#/admin"
+            className="p-2 rounded-xl bg-slate-100 dark:bg-white/5 hover:bg-slate-200 dark:hover:bg-white/10 text-slate-400 hover:text-blue-500 transition-colors cursor-pointer"
+            aria-label="Admin & Studio"
+            title="Local Admin & Case Study Studio"
+          >
+            <Key className="w-4 h-4" />
           </a>
 
           <button

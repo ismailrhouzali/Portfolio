@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, Suspense, lazy } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/Toast';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
@@ -17,7 +17,11 @@ import { LifeAlbumSection } from './components/LifeAlbumSection';
 import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { ProjectDetailPage } from './components/ProjectDetailPage';
+import { AdminAuthProvider } from './admin/context/AdminAuthContext';
+
+// Lazy-load heavier routes to ensure instant initial homepage load and eliminate latency
+const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
+const AdminLayout = lazy(() => import('./admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
 
 export function AppContent() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -26,7 +30,14 @@ export function AppContent() {
 
   useEffect(() => {
     const handleHashChange = () => {
-      setCurrentHash(window.location.hash || '');
+      const hash = window.location.hash || '';
+      setCurrentHash(hash);
+      if (hash === '#/projects' || hash === '#projects') {
+        const el = document.getElementById('projects');
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth' });
+        }
+      }
     };
 
     window.addEventListener('hashchange', handleHashChange);
@@ -35,24 +46,41 @@ export function AppContent() {
     };
   }, []);
 
-  // 2. Check if hash points to a specific project case study: #/project/:slug
-  const isProjectDetail = currentHash.startsWith('#/project/');
-  const projectSlug = isProjectDetail ? currentHash.replace('#/project/', '').split('?')[0] : null;
+  // 1. Check if hash points to local admin console: #admin or #/admin
+  const isAdmin = currentHash === '#admin' || currentHash.startsWith('#/admin');
+  if (isAdmin) {
+    return (
+      <AdminAuthProvider>
+        <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 font-mono text-xs">Loading Admin Console...</div>}>
+          <AdminLayout onReturnToSite={() => { window.location.hash = ''; }} />
+        </Suspense>
+      </AdminAuthProvider>
+    );
+  }
 
-  if (isProjectDetail && projectSlug) {
+  // 2. Check if hash points to a specific project case study: #/projects/:slug or #/project/:slug
+  let projectSlug: string | null = null;
+  if (currentHash.startsWith('#/projects/')) {
+    projectSlug = currentHash.replace('#/projects/', '').split('?')[0];
+  } else if (currentHash.startsWith('#/project/')) {
+    projectSlug = currentHash.replace('#/project/', '').split('?')[0];
+  }
+
+  if (projectSlug && projectSlug.trim().length > 0) {
     return (
       <div className="min-h-screen bg-primary text-primary relative selection:bg-blue-600/30 selection:text-blue-300">
-        <ProjectDetailPage
-          slug={projectSlug}
-          onNavigateHome={() => {
-            window.location.hash = '#projects';
-          }}
-          onNavigateProject={(nextSlug) => {
-            window.location.hash = `#/project/${nextSlug}`;
-          }}
-        />
+        <Suspense fallback={<div className="min-h-screen bg-primary flex items-center justify-center text-secondary font-mono text-xs">Loading Case Study Hub...</div>}>
+          <ProjectDetailPage
+            slug={projectSlug}
+            onNavigateHome={() => {
+              window.location.hash = '#projects';
+            }}
+            onNavigateProject={(nextSlug) => {
+              window.location.hash = `#/project/${nextSlug}`;
+            }}
+          />
+        </Suspense>
 
-        {/* Global Keyboard Command Palette (Ctrl + K) accessible from Case Study */}
         <CommandPalette 
           isOpen={commandPaletteOpen} 
           onClose={() => setCommandPaletteOpen(false)} 
@@ -65,10 +93,10 @@ export function AppContent() {
   const sectionComponentMap: Record<string, React.ReactNode> = {
     hero: <HeroSection key="hero" />,
     about: <AboutSection key="about" />,
-    experience: <ExperienceSection key="experience" />,
-    education: <EducationSection key="education" />,
     projects: <ProjectsBento key="projects" />,
     skills: <TechStackBento key="skills" />,
+    experience: <ExperienceSection key="experience" />,
+    education: <EducationSection key="education" />,
     certifications: <CertificationsAchievementsBento key="certifications" />,
     life: <LifeAlbumSection key="life" />,
     blog: <BlogSection key="blog" />,
@@ -94,7 +122,7 @@ export function AppContent() {
         onClose={() => setCommandPaletteOpen(false)} 
       />
 
-      {/* Dynamic Main Content Sections */}
+      {/* Dynamic Main Content Sections - Strictly Minimalist and Well-Ordered */}
       <main className="relative z-10 flex flex-col space-y-4">
         {activeSections.length > 0 ? (
           activeSections.map((sec) => sectionComponentMap[sec.section_id])
@@ -102,13 +130,11 @@ export function AppContent() {
           <>
             <HeroSection />
             <AboutSection />
-            <ExperienceSection />
-            <EducationSection />
             <ProjectsBento />
             <TechStackBento />
+            <ExperienceSection />
+            <EducationSection />
             <CertificationsAchievementsBento />
-            <LifeAlbumSection />
-            <BlogSection />
             <ContactSection />
           </>
         )}

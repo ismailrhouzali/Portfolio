@@ -52,7 +52,10 @@ export const PortfolioDataProvider: React.FC<{ children: React.ReactNode }> = ({
 
   const fetchPortfolioData = useCallback(async () => {
     try {
-      const res = await fetch('http://127.0.0.1:8000/api/portfolio');
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 1000);
+      const res = await fetch('http://127.0.0.1:8000/api/portfolio', { signal: controller.signal });
+      clearTimeout(timeoutId);
       if (res.ok) {
         const data = await res.json();
         if (data.profile) {
@@ -74,6 +77,7 @@ export const PortfolioDataProvider: React.FC<{ children: React.ReactNode }> = ({
                 },
             stats: data.profile.stats || prev.stats,
             fullBio: data.profile.fullBio || prev.fullBio,
+            portraitUrl: data.profile.portrait_url || data.profile.portraitUrl || prev.portraitUrl || '/ismail.png',
             languages: data.profile.languages || prev.languages,
           }));
         }
