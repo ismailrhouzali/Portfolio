@@ -1,20 +1,17 @@
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense, lazy } from 'react';
 import { ThemeProvider } from './context/ThemeContext';
 import { ToastProvider } from './components/Toast';
 import { PortfolioDataProvider } from './context/PortfolioDataContext';
-import { usePortfolioData } from './context/usePortfolioData';
 import { LanguageProvider } from './context/LanguageContext';
 import { Navbar } from './components/Navbar';
 import { CommandPalette } from './components/CommandPalette';
 import { HeroSection } from './components/HeroSection';
 import { AboutSection } from './components/AboutSection';
-import { ExperienceSection } from './components/ExperienceSection';
-import { EducationSection } from './components/EducationSection';
 import { ProjectsBento } from './components/ProjectsBento';
 import { TechStackBento } from './components/TechStackBento';
+import { ExperienceSection } from './components/ExperienceSection';
+import { EducationSection } from './components/EducationSection';
 import { CertificationsAchievementsBento } from './components/CertificationsAchievementsBento';
-import { LifeAlbumSection } from './components/LifeAlbumSection';
-import { BlogSection } from './components/BlogSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { AdminAuthProvider } from './admin/context/AdminAuthContext';
@@ -26,7 +23,6 @@ const AdminLayout = lazy(() => import('./admin/AdminLayout').then(m => ({ defaul
 export function AppContent() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
   const [currentHash, setCurrentHash] = useState(() => window.location.hash || '');
-  const { sections } = usePortfolioData();
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -89,25 +85,6 @@ export function AppContent() {
     );
   }
 
-  // Section component registry for dynamic ordering and visibility
-  const sectionComponentMap: Record<string, React.ReactNode> = {
-    hero: <HeroSection key="hero" />,
-    about: <AboutSection key="about" />,
-    projects: <ProjectsBento key="projects" />,
-    skills: <TechStackBento key="skills" />,
-    experience: <ExperienceSection key="experience" />,
-    education: <EducationSection key="education" />,
-    certifications: <CertificationsAchievementsBento key="certifications" />,
-    life: <LifeAlbumSection key="life" />,
-    blog: <BlogSection key="blog" />,
-    contact: <ContactSection key="contact" />,
-  };
-
-  // Sort sections by sort_order and filter visible
-  const activeSections = [...sections]
-    .sort((a, b) => a.sort_order - b.sort_order)
-    .filter((s) => s.is_visible && sectionComponentMap[s.section_id]);
-
   return (
     <div className="min-h-screen bg-primary text-primary relative selection:bg-blue-600/30 selection:text-blue-300">
       {/* Background blueprint grid with radial mask */}
@@ -122,22 +99,16 @@ export function AppContent() {
         onClose={() => setCommandPaletteOpen(false)} 
       />
 
-      {/* Dynamic Main Content Sections - Strictly Minimalist and Well-Ordered */}
+      {/* Main Content Sections - Strictly Frozen Order matching CV & Architecture */}
       <main className="relative z-10 flex flex-col space-y-4">
-        {activeSections.length > 0 ? (
-          activeSections.map((sec) => sectionComponentMap[sec.section_id])
-        ) : (
-          <>
-            <HeroSection />
-            <AboutSection />
-            <ProjectsBento />
-            <TechStackBento />
-            <ExperienceSection />
-            <EducationSection />
-            <CertificationsAchievementsBento />
-            <ContactSection />
-          </>
-        )}
+        <HeroSection />
+        <AboutSection />
+        <ProjectsBento />
+        <TechStackBento />
+        <ExperienceSection />
+        <EducationSection />
+        <CertificationsAchievementsBento />
+        <ContactSection />
       </main>
 
       {/* Footer */}
