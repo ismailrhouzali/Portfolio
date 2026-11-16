@@ -13,8 +13,7 @@ import {
   ExternalLink, 
   X,
   FileCode,
-  Sparkles,
-  Key
+  Sparkles
 } from 'lucide-react';
 import { projects, personalProfile } from '../data/portfolioData';
 import { useTheme } from '../context/useTheme';
@@ -194,22 +193,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
                 </div>
                 <span className="text-xs font-mono text-slate-400">
                   #projects
-                </span>
-              </button>
-
-              <button
-                onClick={() => {
-                  onClose();
-                  window.location.hash = '#/admin';
-                }}
-                className="w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-blue-600/20 hover:text-blue-600 dark:hover:text-blue-300 transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-2.5">
-                  <Key className="w-4 h-4 text-indigo-500" />
-                  <span>Open Local Admin Console &amp; Studio</span>
-                </div>
-                <span className="text-xs font-mono text-slate-400">
-                  #/admin
                 </span>
               </button>
 

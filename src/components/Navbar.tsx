@@ -136,7 +136,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
           {/* Bilingual CV Downloads */}
           <div className="hidden lg:inline-flex items-center rounded-full p-0.5 bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[11px] font-mono">
             <a
-              href="/cv-ismail-rhouzali-fr.pdf"
+              href="/cv/cv-ismail-rhouzali-fr.pdf"
               target="_blank"
               rel="noreferrer"
               download="CV-Ismail-Rhouzali-FR.pdf"
@@ -147,7 +147,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             </a>
             <span className="w-px h-3 bg-slate-300 dark:bg-white/20" />
             <a
-              href="/cv-ismail-rhouzali-en.pdf"
+              href="/cv/cv-ismail-rhouzali-en.pdf"
               target="_blank"
               rel="noreferrer"
               download="CV-Ismail-Rhouzali-EN.pdf"
@@ -225,7 +225,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
             <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex items-center justify-between gap-2">
               <div className="flex gap-2">
                 <a
-                  href="/cv-ismail-rhouzali-fr.pdf"
+                  href="/cv/cv-ismail-rhouzali-fr.pdf"
                   target="_blank"
                   download
                   className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300"
@@ -233,7 +233,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenCommandPalette }) => {
                   CV (FR)
                 </a>
                 <a
-                  href="/cv-ismail-rhouzali-en.pdf"
+                  href="/cv/cv-ismail-rhouzali-en.pdf"
                   target="_blank"
                   download
                   className="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300"

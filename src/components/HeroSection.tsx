@@ -125,7 +125,7 @@ export const HeroSection: React.FC = () => {
                   </>
                 )}
                 <a
-                  href="/cv-ismail-rhouzali-fr.pdf"
+                  href="/cv/cv-ismail-rhouzali-fr.pdf"
                   target="_blank"
                   rel="noreferrer"
                   download="CV-Ismail-Rhouzali-FR.pdf"
@@ -137,7 +137,7 @@ export const HeroSection: React.FC = () => {
                 </a>
                 <span className="w-px h-4 bg-slate-300 dark:bg-white/20" />
                 <a
-                  href="/cv-ismail-rhouzali-en.pdf"
+                  href="/cv/cv-ismail-rhouzali-en.pdf"
                   target="_blank"
                   rel="noreferrer"
                   download="CV-Ismail-Rhouzali-EN.pdf"

@@ -14,11 +14,9 @@ import { EducationSection } from './components/EducationSection';
 import { CertificationsAchievementsBento } from './components/CertificationsAchievementsBento';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
-import { AdminAuthProvider } from './admin/context/AdminAuthContext';
 
-// Lazy-load heavier routes to ensure instant initial homepage load and eliminate latency
+// Lazy-load project detail page
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
-const AdminLayout = lazy(() => import('./admin/AdminLayout').then(m => ({ default: m.AdminLayout })));
 
 export function AppContent() {
   const [commandPaletteOpen, setCommandPaletteOpen] = useState(false);
@@ -42,19 +40,7 @@ export function AppContent() {
     };
   }, []);
 
-  // 1. Check if hash points to local admin console: #admin or #/admin
-  const isAdmin = currentHash === '#admin' || currentHash.startsWith('#/admin');
-  if (isAdmin) {
-    return (
-      <AdminAuthProvider>
-        <Suspense fallback={<div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 font-mono text-xs">Loading Admin Console...</div>}>
-          <AdminLayout onReturnToSite={() => { window.location.hash = ''; }} />
-        </Suspense>
-      </AdminAuthProvider>
-    );
-  }
-
-  // 2. Check if hash points to a specific project case study: #/projects/:slug or #/project/:slug
+  // Check if hash points to a specific project case study: #/projects/:slug or #/project/:slug
   let projectSlug: string | null = null;
   if (currentHash.startsWith('#/projects/')) {
     projectSlug = currentHash.replace('#/projects/', '').split('?')[0];

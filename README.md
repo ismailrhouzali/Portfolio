@@ -11,8 +11,15 @@ Designed to showcase production-grade architectures in **Autonomous Multi-Agent 
 - **Frontend Core**: React 19, TypeScript, Tailwind CSS (v4), Vite.
 - **Visuals & Typography**: Lucide React iconography, JetBrains Mono & Inter typography, CSS blueprint grid canvas.
 - **Internationalization**: Persistent bilingual state (French / English) with instantaneous language switching across all sections.
-- **Backend & APIs (Optional)**: FastAPI (Python 3.10+), SQLite, Uvicorn, REST endpoints.
+- **Architecture**: 100% file-based static architecture with zero database or backend requirements, ultra-fast 0ms initial load.
 - **AI & Big Data Competencies**: LangGraph, Ollama, PyTorch, PySpark, Kafka, Redis, Neo4j, scikit-learn, Docker.
+
+---
+
+## Content & Media Management Guide
+
+For complete instructions on adding, updating, or removing CV PDFs, images, projects, skills, or experiences, see the comprehensive guide:
+👉 **[Content Management Guide](docs/CONTENT_MANAGEMENT_GUIDE.md)**
 
 ---
 
@@ -47,10 +54,11 @@ Designed to showcase production-grade architectures in **Autonomous Multi-Agent 
 
 ```
 portfolio/
-├── public/                     # Static assets, SVG tech wordmarks, optimized imagery & CVs
+├── public/                     # Static assets, CVs, photos, and icons
+│   ├── cv/                     # Downloadable Curriculum Vitae PDFs (FR, EN)
+│   ├── images/                 # Profile images & project captures
 │   ├── logos/                  # Tech & institution logos (SNRT, UM5, Moulay Youssef, etc.)
-│   ├── photos/                 # Web-optimized project & backstage photography
-│   └── cv-ismail-rhouzali-*.pdf
+│   └── photos/                 # Interactive photography & event gallery
 ├── src/
 │   ├── components/             # Bento architecture components & interactive sections
 │   │   ├── HeroSection.tsx
@@ -61,18 +69,18 @@ portfolio/
 │   │   ├── ProjectDetailPage.tsx
 │   │   ├── TechStackBento.tsx
 │   │   ├── CertificationsAchievementsBento.tsx
-│   │   ├── LifeAlbumSection.tsx
-│   │   ├── BlogSection.tsx
 │   │   ├── ContactSection.tsx
 │   │   ├── InstantsStack.tsx
 │   │   └── Navbar.tsx
 │   ├── context/                # Theme and Language internationalization providers
-│   ├── data/                   # Comprehensive portfolio datasets and project case studies
-│   ├── services/               # Public API client and contact services
+│   ├── data/                   # Single source of truth for portfolio data & case studies
+│   │   ├── portfolioData.ts    # Profile, projects list, skills, experience, education
+│   │   └── caseStudyData.ts    # Deep case studies & technical interview questions
 │   ├── App.tsx                 # Root application composition & view router
 │   ├── main.tsx                # Entry point
 │   └── index.css               # Design system tokens and custom utilities
-├── docs/                       # Architecture blueprints and reference plans
+├── docs/                       # Content management and architecture documentation
+│   └── CONTENT_MANAGEMENT_GUIDE.md
 └── package.json
 ```
 
