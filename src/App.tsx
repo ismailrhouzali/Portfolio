@@ -14,6 +14,7 @@ import { EducationSection } from './components/EducationSection';
 import { CertificationsAchievementsBento } from './components/CertificationsAchievementsBento';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { ImmersiveEnvironment } from './components/ImmersiveEnvironment';
 
 // Lazy-load project detail page
 const ProjectDetailPage = lazy(() => import('./components/ProjectDetailPage').then(m => ({ default: m.ProjectDetailPage })));
@@ -51,6 +52,7 @@ export function AppContent() {
   if (projectSlug && projectSlug.trim().length > 0) {
     return (
       <div className="min-h-screen bg-primary text-primary relative selection:bg-blue-600/30 selection:text-blue-300">
+        <ImmersiveEnvironment />
         <Suspense fallback={<div className="min-h-screen bg-primary flex items-center justify-center text-secondary font-mono text-xs">Loading Case Study Hub...</div>}>
           <ProjectDetailPage
             slug={projectSlug}
@@ -75,6 +77,7 @@ export function AppContent() {
     <div className="min-h-screen bg-primary text-primary relative selection:bg-blue-600/30 selection:text-blue-300">
       {/* Background blueprint grid with radial mask */}
       <div className="fixed inset-0 bg-blueprint radial-mask pointer-events-none opacity-40 z-0" />
+      <ImmersiveEnvironment />
 
       {/* Floating navigation bar */}
       <Navbar onOpenCommandPalette={() => setCommandPaletteOpen(true)} />
