@@ -17,7 +17,7 @@ export const ImmersiveEnvironment: React.FC = () => {
       const progress = maxScroll > 0 ? Math.min(window.scrollY / maxScroll, 1) : 0;
       environment.style.setProperty('--camera-scroll-y', `${(-progress * 140).toFixed(1)}px`);
       environment.style.setProperty('--camera-grid-y', `${(progress * 54).toFixed(1)}px`);
-      environment.style.setProperty('--camera-turn', `${(progress * 11).toFixed(2)}deg`);
+      environment.style.setProperty('--camera-turn', `${(progress * 3.5).toFixed(2)}deg`);
     };
 
     const scheduleCameraUpdate = () => {

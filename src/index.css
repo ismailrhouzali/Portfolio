@@ -862,7 +862,12 @@ button {
     )
     rotateX(-13deg)
     rotateY(18deg);
-  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition:
+    top 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+    right 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+    width 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.8s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.6s ease;
 }
 
 .immersive-ring {
@@ -1189,5 +1194,131 @@ button {
   .immersive-orbit {
     transform: none !important;
     transition: none !important;
+  }
+}
+
+.immersive-orbit {
+  top: 10%;
+  right: 4%;
+  width: clamp(21rem, 36vw, 38rem);
+}
+
+.immersive-ring--tilted {
+  inset: 24% 14%;
+  opacity: 0.11;
+}
+
+.immersive-ring--vertical {
+  inset: 20% 32%;
+  opacity: 0.08;
+}
+
+.immersive-core {
+  width: 20%;
+}
+
+.immersive-grid-plane {
+  top: 52%;
+  height: 85%;
+  opacity: 0.11;
+  transform: translate3d(0, var(--camera-grid-y, 0px), -170px) rotateX(78deg) rotateZ(var(--camera-turn, 0deg));
+}
+
+.immersive-horizon {
+  height: 24%;
+  opacity: 0.42;
+  mask-image: linear-gradient(transparent, #000 30%, transparent 98%);
+  -webkit-mask-image: linear-gradient(transparent, #000 30%, transparent 98%);
+}
+
+.immersive-environment[data-world="contact"] .immersive-world {
+  transform: translate3d(0, 0, -90px);
+}
+
+.immersive-environment[data-world="contact"] .immersive-orbit {
+  top: 80%;
+  right: 4%;
+  width: clamp(10rem, 15vw, 12rem);
+  opacity: 0.78;
+  transform: translate3d(0, 0, 40px) rotateX(-10deg) rotateY(14deg);
+  animation: contact-orbit-arrival 1.8s ease both;
+}
+
+.immersive-core {
+  transition: width 1.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.immersive-ring {
+  transition: inset 1.8s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease;
+}
+
+@keyframes contact-orbit-arrival {
+  0% { opacity: 1; }
+  20%, 72% { opacity: 0; }
+  100% { opacity: 0.78; }
+}
+
+.immersive-environment[data-world="contact"] .immersive-core {
+  width: 30%;
+}
+
+.immersive-environment[data-world="contact"] .immersive-horizon {
+  display: none;
+}
+
+.immersive-environment[data-world="contact"] .immersive-ring--wide {
+  inset: 12%;
+  opacity: 0.2;
+}
+
+.immersive-environment[data-world="contact"] .immersive-ring--tilted {
+  inset: 24%;
+  opacity: 0.08;
+}
+
+.immersive-environment[data-world="contact"] .immersive-ring--vertical {
+  inset: 19% 35%;
+  opacity: 0.07;
+}
+
+.immersive-environment[data-world="contact"] .immersive-grid-plane {
+  opacity: 0;
+}
+
+.immersive-environment[data-world="contact"] .immersive-satellite--far {
+  opacity: 0.2;
+}
+
+@media (max-width: 1023px) {
+  .immersive-orbit {
+    top: 10%;
+    right: -8%;
+    width: clamp(20rem, 48vw, 34rem);
+  }
+
+  .immersive-environment[data-world="contact"] .immersive-orbit {
+    top: 4%;
+    right: -30px;
+    width: clamp(11rem, 25vw, 15rem);
+  }
+}
+
+@media (max-width: 639px) {
+  .immersive-orbit {
+    top: 14%;
+    right: -36%;
+    width: 26rem;
+  }
+
+  .immersive-grid-plane {
+    top: 58%;
+    opacity: 0.075;
+    transform: translate3d(0, var(--camera-grid-y, 0px), -170px) rotateX(80deg);
+  }
+
+  .immersive-environment[data-world="contact"] .immersive-orbit {
+    top: -2rem;
+    right: -54px;
+    width: 11rem;
   }
 }
